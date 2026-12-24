@@ -21,6 +21,8 @@ INSTALLED_APPS = [
     "apps.common",
     "apps.accounts",
     "apps.audit",
+    "apps.organization",
+    "apps.service_catalog",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

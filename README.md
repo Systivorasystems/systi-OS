@@ -32,3 +32,9 @@ Start Docker Desktop, then:
 - Seven roles are seeded with no permissions. A superuser assigns them in `/admin/`.
 - In development, password reset emails appear in `docker compose logs api`.
 - Production settings read `EMAIL_URL`, `DEFAULT_FROM_EMAIL` and `FRONTEND_URL`.
+
+## B2: service catalog and company setup
+- `/api/v1/company/`, `/services/`, `/capabilities/`, `/technologies/`, `/delivery-templates/`,
+  `/packages/`, `/price-rules/`.
+- All ten services are seeded as "discovery required" with no prices.
+- To add a price: set the service's pricing model (fixed, range or hourly), then add a price rule.
