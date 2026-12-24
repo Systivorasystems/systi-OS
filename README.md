@@ -46,3 +46,14 @@ Start Docker Desktop, then:
   address, source_reference. Limit: 1,000 rows and 1 MB.
 - Duplicates (same domain, email or phone) are skipped; similar names are flagged for review.
 - Without `leads.view_all`, users see only the leads they own.
+
+## B4: website audit and service matching
+- `POST /api/v1/website-audits/` with `{"lead": "<id>"}`, then GET it until the status is `completed`.
+  List one lead's audits with `?lead=<id>`.
+- Needs the `website_audit.run` permission to start and `leads.view` to read.
+- Checks: loads, HTTPS, title, meta description, mobile viewport, contact options, broken links
+  (up to 10 internal links). Failed checks are also saved as lead evidence.
+- HTML only: JavaScript is not run and loading speed is not measured.
+- Private and internal addresses and non-standard ports are refused.
+- Limits: 20 audits per user per hour, one per lead every 10 minutes.
+- Match scores are rule-based priorities, not probabilities.

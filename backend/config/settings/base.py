@@ -25,6 +25,7 @@ INSTALLED_APPS = [
     "apps.service_catalog",
     "apps.leads",
     "apps.prospecting",
+    "apps.website_audit",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -84,7 +85,11 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "apps.common.exceptions.error_envelope",
-    "DEFAULT_THROTTLE_RATES": {"login": "5/min", "password_reset": "5/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "5/min",
+        "password_reset": "5/hour",
+        "website_audit": "20/hour",
+    },
     "NUM_PROXIES": 0,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
@@ -95,6 +100,7 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "LeadStatusEnum": "apps.leads.models.Lead.Status",
         "SearchRunStatusEnum": "apps.prospecting.models.SearchRun.Status",
+        "WebsiteAuditStatusEnum": "apps.website_audit.models.WebsiteAudit.Status",
     },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
 }
