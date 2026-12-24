@@ -23,6 +23,8 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.organization",
     "apps.service_catalog",
+    "apps.leads",
+    "apps.prospecting",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -90,6 +92,10 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "Systivora OS API",
     "DESCRIPTION": "Internal API for Systivora OS.",
     "VERSION": "0.1.0",
+    "ENUM_NAME_OVERRIDES": {
+        "LeadStatusEnum": "apps.leads.models.Lead.Status",
+        "SearchRunStatusEnum": "apps.prospecting.models.SearchRun.Status",
+    },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
 }
 LOGGING = {

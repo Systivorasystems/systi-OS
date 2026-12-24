@@ -17,11 +17,13 @@ class Named(BaseModel):
 
 
 class Capability(Named):
-    pass
+    class Meta(Named.Meta):
+        verbose_name_plural = "capabilities"
 
 
 class Technology(Named):
-    pass
+    class Meta(Named.Meta):
+        verbose_name_plural = "technologies"
 
 
 class DeliveryTemplate(Named):

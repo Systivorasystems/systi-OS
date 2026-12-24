@@ -38,3 +38,11 @@ Start Docker Desktop, then:
   `/packages/`, `/price-rules/`.
 - All ten services are seeded as "discovery required" with no prices.
 - To add a price: set the service's pricing model (fixed, range or hourly), then add a price rule.
+
+## B3: leads and business intelligence
+- `/api/v1/leads/` (plus `assign/`, `status/`, `evidence/`), `/lead-sources/`,
+  `/prospecting/search-runs/`.
+- CSV columns: name (required), website_url, phone, public_email, industry, city, country,
+  address, source_reference. Limit: 1,000 rows and 1 MB.
+- Duplicates (same domain, email or phone) are skipped; similar names are flagged for review.
+- Without `leads.view_all`, users see only the leads they own.
