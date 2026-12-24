@@ -26,6 +26,8 @@ INSTALLED_APPS = [
     "apps.leads",
     "apps.prospecting",
     "apps.website_audit",
+    "apps.crm",
+    "apps.clients",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

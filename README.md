@@ -57,3 +57,14 @@ Start Docker Desktop, then:
 - Private and internal addresses and non-standard ports are refused.
 - Limits: 20 audits per user per hour, one per lead every 10 minutes.
 - Match scores are rule-based priorities, not probabilities.
+
+## B5: CRM and pipeline
+- `/api/v1/crm/contacts/`, `/crm/deals/`, `/crm/activities/`, `/crm/stages/`, `/crm/summary/`
+  and `/api/v1/clients/`.
+- A deal can only be created from a qualified lead, with one open deal per lead.
+- Move a deal with `POST /api/v1/crm/deals/{id}/stage/` and `{"stage": "<id>"}`.
+  Lost needs `lost_reason`.
+- Won needs a value above zero and at least one service. It creates one client per business.
+  A won deal cannot be moved or edited.
+- Permissions `crm.*` and `clients.*` are not given to any role until you assign them.
+- Summary totals are grouped by currency and are never added across currencies.
