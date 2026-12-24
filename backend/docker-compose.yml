@@ -1,0 +1,50 @@
+name: systivora-os
+
+x-app: &app
+  build:
+    context: .
+    args:
+      REQUIREMENTS: development
+  env_file: .env
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.development
+    DATABASE_URL: postgres://systivora:${POSTGRES_PASSWORD:?set in .env}@db:5432/systivora_os
+    REDIS_URL: redis://redis:6379/0
+  volumes:
+    - .:/app
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: systivora_os
+      POSTGRES_USER: systivora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U systivora -d systivora_os"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+  api:
+    <<: *app
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *app
+    command: celery -A config worker -l info
+  beat:
+    <<: *app
+    command: celery -A config beat -l info --schedule /tmp/celerybeat-schedule
+
+volumes:
+  pgdata:
