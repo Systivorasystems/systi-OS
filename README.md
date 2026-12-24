@@ -24,3 +24,11 @@ Start Docker Desktop, then:
 
 ## Stop
     docker compose down
+
+## B1: identity and authorisation
+- Session login: GET `/api/v1/auth/csrf/`, then POST `/api/v1/auth/login/` with the `X-CSRFToken` header.
+- Also `/auth/logout/`, `/auth/me/`, `/auth/password-reset/` and `/auth/password-reset/confirm/`.
+- Administration: `/api/v1/admin/users/`, `/roles/`, `/audit-logs/`.
+- Seven roles are seeded with no permissions. A superuser assigns them in `/admin/`.
+- In development, password reset emails appear in `docker compose logs api`.
+- Production settings read `EMAIL_URL`, `DEFAULT_FROM_EMAIL` and `FRONTEND_URL`.

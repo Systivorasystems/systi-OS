@@ -5,5 +5,7 @@ from drf_spectacular.views import SpectacularAPIView
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/health/", include("apps.common.urls")),
+    path("api/v1/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.audit.urls")),
     path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
 ]
