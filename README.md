@@ -133,3 +133,18 @@ Start Docker Desktop, then:
   needs a reason. A comment with `"is_internal": false` marks the first response. It does
   not send anything to the client.
 - Permissions `finance.*` and `support.*` are not given to any role until you assign them.
+
+## B10: AI and knowledge base
+- `/api/v1/knowledge/articles/` (`approve/` with `{"version": n}`, `archive/`, `?search=`).
+  Only approved articles are used by the AI. Any edit returns an article to draft.
+- `POST /api/v1/ai/ask/` with `{"question": "..."}` answers from approved articles and lists them.
+  Check the answer against its sources; the model can still be wrong.
+- `POST /api/v1/ai/lead-brief/` with `{"lead": "<id>"}` writes an internal draft brief.
+  Nothing is sent or changed automatically.
+- `/api/v1/ai/requests/` is the history, with token counts.
+- `AI_PROVIDER=mock` (default) calls no model. For real answers set `AI_PROVIDER`, `AI_MODEL`
+  and `AI_API_KEY` in `.env`, then run `docker compose up -d --force-recreate`.
+- With a real provider, article text, questions and business facts are sent to that company.
+  Contact details are left out of lead briefs. Do not put passwords or secrets in articles.
+- `AI_DAILY_LIMIT` is per user per UTC day. It is not a spending cap: set one at the provider.
+- Permissions `knowledge.*` and `ai.*` are not given to any role until you assign them.

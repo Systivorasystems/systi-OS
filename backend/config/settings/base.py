@@ -33,6 +33,8 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.finance",
     "apps.support",
+    "apps.knowledge",
+    "apps.ai",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -129,6 +131,12 @@ EMAIL_CONFIG = env.email_url("EMAIL_URL", default="smtp://localhost:25")
 vars().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
 PASSWORD_RESET_TIMEOUT = 3600
+
+# "mock" calls no AI model. Real providers: claude, openai, gemini.
+AI_PROVIDER = env("AI_PROVIDER", default="mock")
+AI_MODEL = env("AI_MODEL", default="")
+AI_API_KEY = env("AI_API_KEY", default="")
+AI_DAILY_LIMIT = env.int("AI_DAILY_LIMIT", default=50)
 
 # Outreach stays in test mode (emails only appear in the worker log) unless switched on.
 OUTREACH_LIVE = env.bool("OUTREACH_LIVE", default=False)
