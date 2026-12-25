@@ -68,3 +68,22 @@ Start Docker Desktop, then:
   A won deal cannot be moved or edited.
 - Permissions `crm.*` and `clients.*` are not given to any role until you assign them.
 - Summary totals are grouped by currency and are never added across currencies.
+
+## B6: outreach
+- Under `/api/v1/outreach/`: `templates/`, `campaigns/`, `messages/`, `suppressions/`.
+- Steps: create a template and campaign, then `POST campaigns/{id}/drafts/`
+  (`{"recipients": [{"lead": "<id>"}]}`), then `campaigns/{id}/approve/`
+  (`{"messages": ["<id>"]}`), then `messages/{id}/send/`.
+- Placeholders: `business_name`, `contact_name`, `city`, `industry`, `finding`, `sender_name`.
+  `finding` uses the newest verified lead evidence; drafts are skipped if a fact is missing.
+- Test mode is the default: emails appear in `docker compose logs worker` and are not delivered.
+  Live sending needs `OUTREACH_LIVE=true`, `EMAIL_URL`, `DEFAULT_FROM_EMAIL` and an https
+  `PUBLIC_API_URL`.
+- Plain SMTP does not report replies or bounces. Record them with
+  `POST messages/{id}/outcome/` (`replied`, `bounced`, `complaint`, `opt_out`)
+  before approving a follow-up.
+- Follow-ups are drafts that need approval unless the campaign turns that off.
+- A failed message is not retried automatically.
+- `webhooks/email/` accepts `{"id", "type", "message_id"}` signed with HMAC-SHA256 in
+  `X-Signature`, using `OUTREACH_WEBHOOK_SECRET`. A provider adapter is still needed.
+- Permissions `outreach.*` are not given to any role until you assign them.

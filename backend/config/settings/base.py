@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "apps.website_audit",
     "apps.crm",
     "apps.clients",
+    "apps.outreach",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -79,7 +80,10 @@ CACHES = {
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TASK_TIME_LIMIT = 300
-CELERY_BEAT_SCHEDULE = {"heartbeat": {"task": "apps.common.tasks.heartbeat", "schedule": 60.0}}
+CELERY_BEAT_SCHEDULE = {
+    "heartbeat": {"task": "apps.common.tasks.heartbeat", "schedule": 60.0},
+    "outreach": {"task": "apps.outreach.tasks.run_schedule", "schedule": 300.0},
+}
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.SessionAuthentication"],
@@ -118,3 +122,11 @@ EMAIL_CONFIG = env.email_url("EMAIL_URL", default="smtp://localhost:25")
 vars().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
 PASSWORD_RESET_TIMEOUT = 3600
+
+# Outreach stays in test mode (emails only appear in the worker log) unless switched on.
+OUTREACH_LIVE = env.bool("OUTREACH_LIVE", default=False)
+OUTREACH_TEST_BACKEND = "django.core.mail.backends.console.EmailBackend"
+OUTREACH_WEBHOOK_SECRET = env("OUTREACH_WEBHOOK_SECRET", default="")
+PUBLIC_API_URL = env("PUBLIC_API_URL", default="http://localhost:8000")
+if OUTREACH_LIVE and not PUBLIC_API_URL.startswith("https://"):
+    raise ValueError("OUTREACH_LIVE needs an https PUBLIC_API_URL for unsubscribe links.")
