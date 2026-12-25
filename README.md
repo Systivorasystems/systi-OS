@@ -117,3 +117,19 @@ Start Docker Desktop, then:
 - Never write passwords in onboarding notes.
 - Permissions `projects.*`, `tasks.work` and `clients.manage` are not given to any role
   until you assign them.
+
+## B9: finance and support
+- `/api/v1/finance/invoices/` (`issue/`, `void/`, `payments/`, `pdf/`, `?overdue=true`),
+  `/finance/payments/{id}/reverse/`, `/finance/expenses/` (`void/`) and `/finance/summary/`.
+- Numbers (`INV-2026-0001`) are assigned at issue. Issued invoices cannot be edited.
+- A payment needs a unique `idempotency_key`; repeating it records nothing new.
+- Margin is invoiced amount without tax, minus expenses. Staff time is not included.
+  Currencies are reported separately, with no conversion.
+- This is not an accounting or tax filing system. Confirm tax rates and invoice wording
+  with an accountant.
+- `/api/v1/support/tickets/` (`comments/`) and `/support/maintenance-plans/`
+  (`logs/`, `?renewing_within=30`).
+- Coverage is suggested from the 30-day window and maintenance plans; changing it by hand
+  needs a reason. A comment with `"is_internal": false` marks the first response. It does
+  not send anything to the client.
+- Permissions `finance.*` and `support.*` are not given to any role until you assign them.

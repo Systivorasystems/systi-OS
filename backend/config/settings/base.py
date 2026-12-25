@@ -31,6 +31,8 @@ INSTALLED_APPS = [
     "apps.outreach",
     "apps.proposals",
     "apps.projects",
+    "apps.finance",
+    "apps.support",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -110,6 +112,8 @@ SPECTACULAR_SETTINGS = {
         "LeadStatusEnum": "apps.leads.models.Lead.Status",
         "SearchRunStatusEnum": "apps.prospecting.models.SearchRun.Status",
         "WebsiteAuditStatusEnum": "apps.website_audit.models.WebsiteAudit.Status",
+        "TaskPriorityEnum": "apps.projects.models.Task.Priority",
+        "TicketPriorityEnum": "apps.support.models.Ticket.Priority",
     },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
 }
