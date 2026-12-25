@@ -5,3 +5,4 @@ django-environ==0.14.0
 drf-spectacular==0.30.0
 celery==5.7.0
 redis==8.2.1
+reportlab==5.2.0

@@ -87,3 +87,17 @@ Start Docker Desktop, then:
 - `webhooks/email/` accepts `{"id", "type", "message_id"}` signed with HMAC-SHA256 in
   `X-Signature`, using `OUTREACH_WEBHOOK_SECRET`. A provider adapter is still needed.
 - Permissions `outreach.*` are not given to any role until you assign them.
+
+## B7: proposals and quotations
+- `/api/v1/proposals/`, `/proposals/{id}/versions/`, `/proposal-versions/{id}/`
+  (`approve/`, `outcome/`, `pdf/`) and `/proposal-templates/`.
+- Create with `{"deal", "title", "version": {"scope", "valid_until", "lines": [...]}}`.
+- Currency defaults to the deal's (PKR). There is no currency conversion.
+- Catalog price rules are guidance. Each line keeps a copy of the rule used.
+  A discount, or a price or tax below the rule, needs `proposals.discount` to approve.
+- Only drafts can be edited. A new version supersedes the earlier open ones.
+- The app does not email proposals. Download the PDF, send it, then record `sent`,
+  and later `accepted` or `rejected`.
+- Accepting updates the deal's value and services. It does not mark the deal Won.
+- The PDF uses a Latin font, so Urdu text does not render.
+- Permissions `proposals.*` are not given to any role until you assign them.

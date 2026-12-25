@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "apps.crm",
     "apps.clients",
     "apps.outreach",
+    "apps.proposals",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -82,6 +83,7 @@ CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TASK_TIME_LIMIT = 300
 CELERY_BEAT_SCHEDULE = {
     "heartbeat": {"task": "apps.common.tasks.heartbeat", "schedule": 60.0},
+    "proposal-expiry": {"task": "apps.proposals.tasks.expire_proposals", "schedule": 3600.0},
     "outreach": {"task": "apps.outreach.tasks.run_schedule", "schedule": 300.0},
 }
 
