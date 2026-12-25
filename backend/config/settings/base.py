@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.outreach",
     "apps.proposals",
+    "apps.projects",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

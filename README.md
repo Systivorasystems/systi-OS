@@ -101,3 +101,19 @@ Start Docker Desktop, then:
 - Accepting updates the deal's value and services. It does not mark the deal Won.
 - The PDF uses a Latin font, so Urdu text does not render.
 - Permissions `proposals.*` are not given to any role until you assign them.
+
+## B8: clients and delivery
+- `/api/v1/clients/`, `/client-onboarding/`, `/client-documents/`, `/projects/`
+  (`tasks/`, `complete/`, `health/`), `/tasks/` (`work-logs/`, `?mine=true`),
+  `/milestones/` (`approve/`), `/deliverables/` (`review/`), `/change-requests/` (`decide/`).
+- Start a project with `POST /api/v1/projects/ {"deal": "<won deal id>"}`. Repeating it
+  returns the same project.
+  You need `projects.manage`, and either own the deal or have `projects.view_all`.
+- Milestones and tasks come from each service's delivery template. A service with no
+  template adds none.
+- Completing a project needs all tasks done, milestones and deliverables approved and no
+  open change request. It opens a 30-day bug-fix window.
+- Deliverables and documents are links; file upload needs a storage choice.
+- Never write passwords in onboarding notes.
+- Permissions `projects.*`, `tasks.work` and `clients.manage` are not given to any role
+  until you assign them.
