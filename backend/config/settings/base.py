@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import environ
+from celery.schedules import crontab
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 env = environ.Env()
@@ -35,6 +36,8 @@ INSTALLED_APPS = [
     "apps.support",
     "apps.knowledge",
     "apps.ai",
+    "apps.analytics",
+    "apps.notifications",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -90,6 +93,16 @@ CELERY_BEAT_SCHEDULE = {
     "heartbeat": {"task": "apps.common.tasks.heartbeat", "schedule": 60.0},
     "proposal-expiry": {"task": "apps.proposals.tasks.expire_proposals", "schedule": 3600.0},
     "outreach": {"task": "apps.outreach.tasks.run_schedule", "schedule": 300.0},
+    # Times are UTC. 04:00 UTC is 09:00 in Pakistan.
+    "daily-reminders": {
+        "task": "apps.notifications.tasks.daily_reminders",
+        "schedule": crontab(hour=4, minute=0),
+    },
+    "weekly-briefing": {
+        "task": "apps.notifications.tasks.weekly_briefing",
+        "schedule": crontab(day_of_week=1, hour=4, minute=15),
+    },
+    "notification-emails": {"task": "apps.notifications.tasks.send_emails", "schedule": 300.0},
 }
 
 REST_FRAMEWORK = {
@@ -116,6 +129,7 @@ SPECTACULAR_SETTINGS = {
         "WebsiteAuditStatusEnum": "apps.website_audit.models.WebsiteAudit.Status",
         "TaskPriorityEnum": "apps.projects.models.Task.Priority",
         "TicketPriorityEnum": "apps.support.models.Ticket.Priority",
+        "NotificationKindEnum": "apps.notifications.models.Kind",
     },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAdminUser"],
 }

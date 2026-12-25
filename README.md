@@ -148,3 +148,21 @@ Start Docker Desktop, then:
   Contact details are left out of lead briefs. Do not put passwords or secrets in articles.
 - `AI_DAILY_LIMIT` is per user per UTC day. It is not a spending cap: set one at the provider.
 - Permissions `knowledge.*` and `ai.*` are not given to any role until you assign them.
+
+## B11: analytics and notifications
+- `GET /api/v1/analytics/` lists the reports you may open. `GET /api/v1/analytics/<name>/`
+  runs one. Optional `?start=2026-01-01&end=2026-12-31` (default: the last 365 days).
+- With `analytics.view`: `pipeline`, `forecast`, `win-rate`, `sales-cycle`, `stalled-deals`
+  (`?days=14`), `lead-funnel`, `outreach`, `proposals`, `delivery`, `workload`, `support`.
+- With `analytics.view_finance`: `receivables`, `revenue`, `profitability`.
+- Reports are company-wide: they ignore the "own records only" limits of other modules.
+  `pipeline`, `forecast`, `delivery`, `receivables` and `profitability` show the position now
+  and ignore the date range.
+- Forecast "weighted" is deal value multiplied by confidence. Profitability does not cost
+  staff time. Currencies are never added together.
+- `/api/v1/notifications/` (`{id}/read/`, `read-all/`, `unread-count/`, `?unread=true`).
+- `/api/v1/notification-preferences/`: GET, or PATCH `{"kind": "task_overdue", "email": true}`.
+  In-app is on and email is off until the user changes it.
+- Reminders run daily at 04:00 UTC and the briefing on Mondays at 04:15 UTC (`beat` service).
+  In development, emails appear in `docker compose logs worker`.
+- Permissions `analytics.*` are not given to any role until you assign them.
